@@ -1,0 +1,4 @@
+import "../index.css";
+
+export { default } from "../components/{{FEDERATION_ENTRY_NAME}}/{{FEDERATION_ENTRY_NAME}}";
+export type * from "../components/{{FEDERATION_ENTRY_NAME}}/{{FEDERATION_ENTRY_NAME}}";

@@ -1,0 +1,17 @@
+{
+  "componentName": "Button",
+  "files": [
+    {
+      "path": "src/components/Button/Button.tsx",
+      "content": "import React from \"react\";\n\nexport type ButtonProps = {\n  label: string;\n  variant: \"primary\" | \"secondary\" | \"neutral\";\n  size: \"small\" | \"medium\" | \"large\";\n  disabled?: boolean;\n  loading?: boolean;\n  autoFocus?: boolean;\n  onPress: () => void;\n};\n\nconst variantClasses = {\n  primary:\n    \"bg-[rgba(37,18,157,1)] text-white hover:enabled:bg-[rgba(57,33,213,1)] active:enabled:bg-[rgba(37,18,157,0.5)]\",\n  secondary:\n    \"bg-[rgba(229,231,235,1)] text-gray-800 hover:enabled:bg-[rgba(209,213,219,1)] active:enabled:bg-[rgba(243,244,246,1)]\",\n  neutral:\n    \"bg-[rgba(243,244,246,1)] text-gray-700 hover:enabled:bg-[rgba(229,231,235,1)] active:enabled:bg-[rgba(249,250,251,1)]\",\n};\n\nconst sizeStyles = {\n  small: { padding: \"9px\", fontSize: 17, lineHeight: \"23px\", borderRadius: 60 },\n  medium: { padding: \"10px\", fontSize: 18, lineHeight: \"26px\", borderRadius: 67 },\n  large: { padding: \"12px\", fontSize: 20, lineHeight: \"28px\", borderRadius: 67 },\n};\n\nexport default function Button({\n  label,\n  variant = \"primary\",\n  size = \"medium\",\n  disabled = false,\n  loading = false,\n  autoFocus = false,\n  onPress,\n}: ButtonProps) {\n  const sizing = sizeStyles[size];\n\n  return (\n    <button\n      type=\"button\"\n      disabled={disabled || loading}\n      autoFocus={autoFocus}\n      onClick={() => {\n        if (!disabled && !loading) onPress();\n      }}\n      className={`font-light transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-50 focus:outline-none focus:ring-2 focus:ring-offset-2 ${variantClasses[variant]}`}\n      style={{\n        padding: sizing.padding,\n        fontSize: sizing.fontSize,\n        lineHeight: sizing.lineHeight,\n        borderRadius: sizing.borderRadius,\n      }}\n    >\n      {loading ? \"Loading...\" : label}\n    </button>\n  );\n}\n"
+    },
+    {
+      "path": "src/components/Button/Button.stories.tsx",
+      "content": "import type { Meta, StoryObj } from \"@storybook/react\";\nimport Button from \"./Button\";\n\nconst meta = {\n  title: \"Components/Button\",\n  component: Button,\n  tags: [\"autodocs\"],\n  argTypes: {\n    label: { control: \"text\" },\n    variant: { control: \"select\", options: [\"primary\", \"secondary\", \"neutral\"] },\n    size: { control: \"select\", options: [\"small\", \"medium\", \"large\"] },\n    disabled: { control: \"boolean\" },\n    loading: { control: \"boolean\" },\n    autoFocus: { control: \"boolean\" },\n    onPress: { action: \"pressed\" },\n  },\n  args: {\n    label: \"Button\",\n    variant: \"primary\",\n    size: \"medium\",\n    disabled: false,\n    loading: false,\n    autoFocus: false,\n  },\n} satisfies Meta<typeof Button>;\n\nexport default meta;\n\ntype Story = StoryObj<typeof meta>;\n\nexport const Default: Story = {};\n\nexport const Hovered: Story = {\n  args: { label: \"Button\", variant: \"primary\", size: \"medium\" },\n};\n\nexport const Pressed: Story = {\n  args: { label: \"Button\", variant: \"primary\", size: \"small\" },\n};\n\nexport const Disabled: Story = {\n  args: { disabled: true },\n};\n\nexport const Loading: Story = {\n  args: { loading: true },\n};\n"
+    },
+    {
+      "path": "src/components/Button/index.ts",
+      "content": "export { default } from \"./Button\";\nexport type { ButtonProps } from \"./Button\";\n"
+    }
+  ]
+}

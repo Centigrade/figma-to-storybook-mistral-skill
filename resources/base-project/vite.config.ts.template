@@ -1,0 +1,24 @@
+import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
+import tailwindcss from "@tailwindcss/vite";
+import federation from "@originjs/vite-plugin-federation";
+
+export default defineConfig({
+  base: "/{{REPO_NAME}}/{{DESIGN_SYSTEM}}/",
+  plugins: [
+    react(),
+    tailwindcss(),
+    federation({
+      name: "{{DESIGN_SYSTEM}}",
+      filename: "remoteEntry.js",
+      exposes: {{COMPONENT_EXPOSES}},
+      shared: ["react", "react-dom", "react/jsx-runtime"],
+    }),
+  ],
+  build: {
+    modulePreload: false,
+    target: "esnext",
+    minify: false,
+    cssCodeSplit: false,
+  },
+});

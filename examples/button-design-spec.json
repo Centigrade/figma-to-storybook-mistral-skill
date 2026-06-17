@@ -1,0 +1,60 @@
+{
+  "componentName": "Button",
+  "type": "COMPONENT_SET",
+  "variants": [
+    {
+      "name": "State=Default",
+      "label": "Button",
+      "width": 107,
+      "height": 46,
+      "padding": {
+        "left": 10,
+        "right": 10,
+        "top": 10,
+        "bottom": 10
+      },
+      "borderRadius": 67,
+      "backgroundColor": "rgba(37, 18, 157, 1)",
+      "textColor": "rgba(255, 255, 255, 1)",
+      "fontSize": 18,
+      "fontWeight": 300,
+      "lineHeight": 26
+    },
+    {
+      "name": "State=Hovered",
+      "label": "Button",
+      "width": 107,
+      "height": 46,
+      "padding": {
+        "left": 10,
+        "right": 10,
+        "top": 10,
+        "bottom": 10
+      },
+      "borderRadius": 67,
+      "backgroundColor": "rgba(57, 33, 213, 1)",
+      "textColor": "rgba(255, 255, 255, 1)",
+      "fontSize": 18,
+      "fontWeight": 300,
+      "lineHeight": 26
+    },
+    {
+      "name": "State=Pressed",
+      "label": "Button",
+      "width": 96,
+      "height": 41,
+      "padding": {
+        "left": 9,
+        "right": 9,
+        "top": 9,
+        "bottom": 9
+      },
+      "borderRadius": 60,
+      "backgroundColor": "rgba(37, 18, 157, 0.5)",
+      "textColor": "rgba(255, 255, 255, 1)",
+      "fontSize": 17,
+      "fontWeight": 300,
+      "lineHeight": 23
+    }
+  ]
+}
